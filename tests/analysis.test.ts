@@ -40,3 +40,18 @@ test("invalid uploads rejected", async () => {
       message: new RegExp(name),
     });
 });
+
+test("compound labels and field selection keep identities separate", async () => {
+  const doc = await parse(
+    "custom.txt",
+    Buffer.from(
+      "Customer name: Cedar\nCustomer ID: C-42\nPayment date: 2026-01-01",
+    ),
+  );
+  const result = analyze([doc], "Extract reference and date");
+  assert.deepEqual(
+    result.rows.map((r) => r.cells[0].facts[0].value),
+    ["2026-01-01", "C-42"],
+  );
+  assert.ok(!result.report.includes("Cedar"));
+});

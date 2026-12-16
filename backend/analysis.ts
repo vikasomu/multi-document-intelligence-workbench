@@ -25,7 +25,11 @@ function extract(doc: Source) {
   for (const { at, text } of doc.lines) {
     const pair = text.match(/^([\w .#-]{1,48}?)\s*(?::|=|\s-\s)\s*(.+)$/);
     if (!pair) continue;
-    const field = labels.find((k) => matches(pair[1], fields[k]));
+    // Prefer a specific trailing label ("Customer ID", "Payment Date").
+    const field =
+      labels.find((k) =>
+        new RegExp("\\b(?:" + fields[k] + ")\\s*$", "i").test(pair[1]),
+      ) ?? labels.find((k) => matches(pair[1], fields[k]));
     const value = pair[2].trim();
     if (
       !field ||
