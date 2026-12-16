@@ -1,0 +1,7 @@
+PURCHASE ORDER / SYNTHETIC EXAMPLE
+
+Reference: WB-042
+Name: Amber Kite Studio
+Date: 2026-09-14
+Amount: USD 4,800
+Status: Approved

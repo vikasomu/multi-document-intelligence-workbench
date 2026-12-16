@@ -5,3 +5,5 @@ dist/
 uploads/
 .vercel/
 .DS_Store
+.vercel
+build/
